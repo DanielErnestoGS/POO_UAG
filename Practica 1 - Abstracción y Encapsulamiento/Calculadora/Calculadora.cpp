@@ -34,21 +34,31 @@ public:
 
     void ingresarDatos() {
         std::cout << "Ingresa el primer numero: ";
-        std::cin >> primerNumero;
-        
+        // Si el usuario escribe algo que no es numero, std::cin falla
+        if (!(std::cin >> primerNumero)) {
+            std::cout << "Error: Debes ingresar un numero :(\n";
+            return;
+        }
+
         std::cout << "Ingresa el operador (+, -, *, /): ";
         std::cin >> operador;
-        
+        if (operador != '+' && operador != '-' && operador != '*' && operador != '/') {
+            std::cout << "Error: Operador no valido :(\n";
+            return;
+        }
+
         std::cout << "Ingresa el segundo numero: ";
-        std::cin >> segundoNumero;
-        
+        if (!(std::cin >> segundoNumero)) {
+            std::cout << "Error: Debes ingresar un numero :(\n";
+            return;
+        }
+
         // Ejecuta la operacion segun el operador ingresado
         switch (operador) {
             case '+': sumar(); break;
             case '-': restar(); break;
             case '*': multiplicar(); break;
             case '/': dividir(); break;
-            default:  std::cout << "Operador no valido.\n"; break;
         }
     }
 
