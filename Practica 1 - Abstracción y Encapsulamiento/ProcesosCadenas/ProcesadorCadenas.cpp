@@ -1,73 +1,86 @@
 #include <iostream>
 #include <string>
-#include <algorithm> // Necesario para std::reverse
+#include <sstream>   // Necesario para std::istringstream
+#include <vector>
 #include <cctype>    // Necesario para std::tolower
-
-/* 
-Procesador de cadenas: programa que reciba una frase y 
-muestre: 
-
-    - Número de palabras
-    - Número de vocales
-    - La frase invertida, 
-
-usando funciones de manejo de cadenas.
-*/
 
 class ProcesadorCadenas {
 private:
     std::string cadena = "";
 
+    // Separa la cadena en caracteres completos. Las letras con acento (á, é, ñ)
+    // ocupan 2 bytes en UTF-8, asi que no se pueden tratar byte por byte.
+    std::vector<std::string> separarCaracteres() const {
+        std::vector<std::string> caracteres;
+        for (size_t i = 0; i < cadena.size(); ) {
+            unsigned char c = cadena[i];
+            size_t largo = 1;
+            if (c >= 0xF0) largo = 4;
+            else if (c >= 0xE0) largo = 3;
+            else if (c >= 0xC0) largo = 2;
+            caracteres.push_back(cadena.substr(i, largo));
+            i += largo;
+        }
+        return caracteres;
+    }
+
 public:
     void mostrarNumeroPalabras() {
-        if (cadena.empty()) {
-            std::cout << "Numero de palabras: 0\n";
-            return;
+        // std::istringstream separa por espacios e ignora los espacios extra
+        std::istringstream flujo(cadena);
+        std::string palabra;
+        int palabras = 0;
+        while (flujo >> palabra) {
+            palabras++;
         }
-        int espacios = 0;
-        // Contamos el número de espacios para conocer cuántas palabras hay
-        for (char c : cadena) {
-            if (c == ' ') {
-                espacios++;
-            }
-        }
-        int palabras = espacios + 1;
         std::cout << "Numero de palabras: " << palabras << "\n";
     }
 
     void mostrarNumeroVocales() {
+        const std::string acentuadas[] = {"á", "é", "í", "ó", "ú", "Á", "É", "Í", "Ó", "Ú", "ü", "Ü"};
         int vocales = 0;
-        
-        for (char c : cadena) {
-            // contamos las vocales, primero ponemos todo minúscula.
-            char letra = std::tolower(c);
-            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
-                vocales++;
+
+        for (const std::string& caracter : separarCaracteres()) {
+            if (caracter.size() == 1) {
+                char letra = std::tolower(static_cast<unsigned char>(caracter[0]));
+                if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
+                    vocales++;
+                }
+            } else {
+                for (const std::string& vocal : acentuadas) {
+                    if (caracter == vocal) {
+                        vocales++;
+                        break;
+                    }
+                }
             }
         }
         std::cout << "Numero de vocales: " << vocales << "\n";
     }
 
     void mostrarFraseInvertida() {
-        std::string cadenaInvertida = cadena;
-        // Usamos la biblioteca algorithm para invertir el string.
-        std::reverse(cadenaInvertida.begin(), cadenaInvertida.end());
+        // Invertimos caracter por caracter (no byte por byte) para no romper los acentos
+        std::vector<std::string> caracteres = separarCaracteres();
+        std::string cadenaInvertida = "";
+        for (size_t i = caracteres.size(); i > 0; i--) {
+            cadenaInvertida += caracteres[i - 1];
+        }
         std::cout << "La frase invertida: " << cadenaInvertida << "\n";
     }
 
     void ingresarCadena() {
         std::cout << "Ingresa la cadena: ";
         // std::getline permite capturar la frase completa incluyendo espacios
-        std::getline(std::cin, cadena); 
+        std::getline(std::cin, cadena);
     }
 };
 
 int main() {
-    ProcesadorCadenas clasificador;
-    clasificador.ingresarCadena();
+    ProcesadorCadenas procesador;
+    procesador.ingresarCadena();
     std::cout << "-----------------------------------\n";
-    clasificador.mostrarNumeroPalabras();
-    clasificador.mostrarNumeroVocales();
-    clasificador.mostrarFraseInvertida();
+    procesador.mostrarNumeroPalabras();
+    procesador.mostrarNumeroVocales();
+    procesador.mostrarFraseInvertida();
     return 0;
 }
