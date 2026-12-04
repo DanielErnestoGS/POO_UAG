@@ -8,6 +8,7 @@ private:
     float promedio;
 
 public:
+    Estudiante(); // Constructor por defecto (necesario para crear arreglos)
     Estudiante(std::string nombre, std::string matricula, float promedio);
 
     void mostrarInformacion();

@@ -1,6 +1,8 @@
 #include <iostream>
 #include "Estudiante.h"
 
+Estudiante::Estudiante() : nombre(""), matricula(""), promedio(0.0f) { }
+
 Estudiante::Estudiante(
     std::string nombre, 
     std::string matricula, 
