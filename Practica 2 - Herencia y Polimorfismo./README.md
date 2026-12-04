@@ -44,3 +44,5 @@ En el futuro escribiría primero una tabla con las firmas esperadas para evitar 
 Eso me llevó a equivocarme al acceder al método y tuve que usar la desreferenciación del iterador antes de llamar a `mostrarInfo()`.
 La prueba con autos y una motocicleta confirmó que el recorrido conservaba el comportamiento polimórfico.
 Para una mejora posterior usaría punteros inteligentes o almacenaría objetos con una estrategia de propiedad clara para evitar problemas de memoria.
+
+**Uso de IA:** hice la estructura de las clases (qué atributos y métodos lleva cada una); usé IA para corregir errores de compilación y reducir líneas de código.
