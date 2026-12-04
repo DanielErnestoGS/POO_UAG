@@ -7,38 +7,41 @@ private:
     std::string calificacionSimbolica = "";
 
 public:
-    void convertir() {
-        switch (calificacionNumerica) {
-        case 0 ... 59:
-            calificacionSimbolica = "NA";
-            mostrarResultado();
-            break;
-        case 60 ... 69:
-            calificacionSimbolica = "S";
-            mostrarResultado();
-            break;
-        case 70 ... 79:
-            calificacionSimbolica = "B";
-            mostrarResultado();
-            break;
-        case 80 ... 89:
-            calificacionSimbolica = "MB";
-            mostrarResultado();
-            break;
-        case 90 ... 100:
-            calificacionSimbolica = "E";
-            mostrarResultado();
-            break;
-        default:
-            std::cout << "Error: No se está en los rangos permitidos :(\n";
-            break;
+    // Usamos if/else en lugar de rangos en switch ("case 0 ... 59"),
+    // porque esos rangos solo existen en GCC y no son C++ estandar.
+    bool convertir() {
+        if (calificacionNumerica < 0 || calificacionNumerica > 100) {
+            return false;
         }
+
+        if (calificacionNumerica < 60) {
+            calificacionSimbolica = "NA";
+        } else if (calificacionNumerica < 70) {
+            calificacionSimbolica = "S";
+        } else if (calificacionNumerica < 80) {
+            calificacionSimbolica = "B";
+        } else if (calificacionNumerica < 90) {
+            calificacionSimbolica = "MB";
+        } else {
+            calificacionSimbolica = "E";
+        }
+        return true;
     }
 
     void ingresarDatos() {
-        std::cout << "Ingresa la calificación del rango 0 a 100: ";
-        std::cin >> calificacionNumerica;
-        convertir();
+        std::cout << "Ingresa la calificacion del rango 0 a 100: ";
+
+        // Validamos que la entrada sea un numero entero
+        if (!(std::cin >> calificacionNumerica)) {
+            std::cout << "Error: Debes ingresar un numero entero :(\n";
+            return;
+        }
+
+        if (convertir()) {
+            mostrarResultado();
+        } else {
+            std::cout << "Error: No se esta en los rangos permitidos :(\n";
+        }
     }
 
     void mostrarResultado() {
